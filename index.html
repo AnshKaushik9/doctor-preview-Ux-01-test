@@ -98,11 +98,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     .dot-grid-bg {
       background-color: #F2F8F9;
-      background-image: radial-gradient(#ABC9CF 1.3px, transparent 1.3px);
-      background-size: 24px 24px;
+      background-image: radial-gradient(#B8D0D5 0.85px, transparent 0.85px);
+      background-size: 16px 16px;
     }
     .dot-grid-bg { position: relative; isolation: isolate; }
-    .dot-grid-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#668C97 1.3px, transparent 1.3px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(circle 180px at var(--dot-x, -500px) var(--dot-y, -500px), black, transparent); mask-image: radial-gradient(circle 180px at var(--dot-x, -500px) var(--dot-y, -500px), black, transparent); }
+    .dot-grid-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#315F6B 0.85px, transparent 0.85px); background-size: 16px 16px; -webkit-mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); }
     .opd-dot-open {
       background-color: #38BDF8;
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
