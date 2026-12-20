@@ -119,6 +119,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-color: #EF4444;
       box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
     }
+  .faq-panel { display: grid; grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, visibility 0s; } .faq-panel > p { min-height: 0; overflow: hidden; } .faq-panel.hidden { display: grid !important; grid-template-rows: 0fr; padding-bottom: 0; opacity: 0; visibility: hidden; transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, visibility 0s linear 420ms; } @media (prefers-reduced-motion: reduce) { .faq-panel, .faq-panel.hidden { transition: none; } }
   </style>
 </head>
 <body class="dot-grid-bg text-light-on-surface font-body antialiased">
