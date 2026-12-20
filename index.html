@@ -98,9 +98,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     .dot-grid-bg {
       background-color: #F2F8F9;
-      background-image: radial-gradient(#CBE0E3 1.1px, transparent 1.1px);
+      background-image: radial-gradient(#ABC9CF 1.3px, transparent 1.3px);
       background-size: 24px 24px;
     }
+    .dot-grid-bg { position: relative; isolation: isolate; }
+    .dot-grid-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#668C97 1.3px, transparent 1.3px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(circle 180px at var(--dot-x, -500px) var(--dot-y, -500px), black, transparent); mask-image: radial-gradient(circle 180px at var(--dot-x, -500px) var(--dot-y, -500px), black, transparent); }
     .opd-dot-open {
       background-color: #38BDF8;
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
@@ -112,6 +114,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="dot-grid-bg text-light-on-surface font-body antialiased">
+  <script>document.addEventListener("pointermove", function(e) { if (e.pointerType === "touch") return; document.body.style.setProperty("--dot-x", e.pageX + "px"); document.body.style.setProperty("--dot-y", e.pageY + "px"); }); document.addEventListener("pointerout", function(e) { if (!e.relatedTarget) { document.body.style.removeProperty("--dot-x"); document.body.style.removeProperty("--dot-y"); } });</script>
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Clinical Utility Strip -->
