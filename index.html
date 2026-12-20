@@ -98,11 +98,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     .dot-grid-bg {
       background-color: #F2F8F9;
-      background-image: radial-gradient(#B8D0D5 1.5px, transparent 1.5px);
+      background-image: radial-gradient(#C2D7DB 1px, transparent 1px);
       background-size: 16px 16px;
     }
     .dot-grid-bg { position: relative; isolation: isolate; }
-    .dot-grid-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#315F6B 1.5px, transparent 1.5px); background-size: 16px 16px; -webkit-mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); }
+    .dot-grid-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#789DA5 1px, transparent 1px); background-size: 16px 16px; -webkit-mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); }
+    .hero-content { position: relative; isolation: isolate; }
+    .hero-content::before { content: ""; position: absolute; inset: -1rem 0; z-index: -1; pointer-events: none; background: #F2F8F9; box-shadow: 0 0 32px 32px #F2F8F9; }
     .opd-dot-open {
       background-color: #38BDF8;
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
@@ -179,7 +181,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Asymmetric Architectural Hero on Soft Dot-Grid Canvas -->
       <section class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-12 lg:py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="hero-content grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
           <!-- Left 6 Columns: Editorial Surgical Positioning -->
           <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
