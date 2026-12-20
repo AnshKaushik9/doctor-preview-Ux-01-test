@@ -105,6 +105,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .dot-grid-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#789DA5 1px, transparent 1px); background-size: 16px 16px; -webkit-mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); }
     .hero-content { position: relative; isolation: isolate; }
     .hero-content::before { content: ""; position: absolute; inset: -1rem 0; z-index: -1; pointer-events: none; background: #F2F8F9; box-shadow: 0 0 32px 32px #F2F8F9; }
+    #centres > div, #faq > div { position: relative; isolation: isolate; }
+    #centres > div::before, #faq > div::before { content: ""; position: absolute; inset: 48px 16px; z-index: -1; pointer-events: none; background: #F2F8F9; box-shadow: 0 0 32px 32px #F2F8F9; }
+    @media (min-width: 640px) { #centres > div::before, #faq > div::before { left: 24px; right: 24px; } }
+    @media (min-width: 1024px) { #centres > div::before, #faq > div::before { left: 32px; right: 32px; } }
+    @media (min-width: 768px) { #specialties > div > div:first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
+    @media (min-width: 1024px) { #specialties > div > div:first-child { grid-template-columns: repeat(12, minmax(0, 1fr)); } #specialties > div > div:first-child > div { grid-column: span 4; } #specialties > div > div:first-child > p { grid-column: span 8; } }
     .opd-dot-open {
       background-color: #38BDF8;
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
@@ -613,7 +619,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Section 6: Frequently Asked Questions -->
-      <section id="faq" class="scroll-mt-28 border-t border-light-outline-variant bg-aegean-ground dot-grid-bg">
+      <section id="faq" class="scroll-mt-28 border-t border-light-outline-variant ">
         <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
           <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:sticky lg:top-28">
