@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+<!DOCTYPE html><html lang="en" class="scroll-smooth overflow-x-hidden"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. S.K. Sharma — Lifeline Medicare Centre | General &amp; Anorectal Surgery</title>
@@ -97,20 +97,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
     .dot-grid-bg {
+      position: relative;
       background-color: #F2F8F9;
       background-image: radial-gradient(#C2D7DB 1px, transparent 1px);
       background-size: 16px 16px;
     }
-    .dot-grid-bg { position: relative; isolation: isolate; }
-    .dot-grid-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(#789DA5 1px, transparent 1px); background-size: 16px 16px; -webkit-mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); mask-image: radial-gradient(circle 150px at var(--dot-x, -500px) var(--dot-y, -500px), black 10%, transparent 100%); }
-    .hero-content { position: relative; isolation: isolate; }
-    .hero-content::before { content: ""; position: absolute; inset: -1rem 0; z-index: -1; pointer-events: none; background: #F2F8F9; box-shadow: 0 0 32px 32px #F2F8F9; }
-    #centres > div, #faq > div { position: relative; isolation: isolate; }
-    #centres > div::before, #faq > div::before { content: ""; position: absolute; inset: 48px 16px; z-index: -1; pointer-events: none; background: #F2F8F9; box-shadow: 0 0 32px 32px #F2F8F9; }
-    @media (min-width: 640px) { #centres > div::before, #faq > div::before { left: 24px; right: 24px; } }
-    @media (min-width: 1024px) { #centres > div::before, #faq > div::before { left: 32px; right: 32px; } }
-    @media (min-width: 768px) { #specialties > div > div:first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
-    @media (min-width: 1024px) { #specialties > div > div:first-child { grid-template-columns: repeat(12, minmax(0, 1fr)); } #specialties > div > div:first-child > div { grid-column: span 4; } #specialties > div > div:first-child > p { grid-column: span 8; } }
+    .dot-grid-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(#789DA5 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0;
+      transition: opacity 200ms ease-out;
+      -webkit-mask-image: radial-gradient(150px circle at var(--dot-x, -999px) var(--dot-y, -999px), #000 0%, transparent 100%);
+      mask-image: radial-gradient(150px circle at var(--dot-x, -999px) var(--dot-y, -999px), #000 0%, transparent 100%);
+    }
+    .dot-grid-bg.is-dot-hover::before {
+      opacity: 1;
+    }
+    .dot-grid-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse 68% 72% at 50% 50%, #F2F8F9 42%, rgba(242, 248, 249, 0.88) 65%, rgba(242, 248, 249, 0) 100%);
+    }
+    .dot-grid-bg > * {
+      position: relative;
+      z-index: 1;
+    }
     .opd-dot-open {
       background-color: #38BDF8;
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
@@ -119,20 +138,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-color: #EF4444;
       box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
     }
-  .faq-panel { display: grid; grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, visibility 0s; } .faq-panel > p { min-height: 0; overflow: hidden; } .faq-panel.hidden { display: grid !important; grid-template-rows: 0fr; padding-bottom: 0; opacity: 0; visibility: hidden; transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, visibility 0s linear 420ms; } @media (prefers-reduced-motion: reduce) { .faq-panel, .faq-panel.hidden { transition: none; } }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding-bottom: 0;
+      transition:
+        grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 300ms ease;
+    }
+    .faq-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      padding-bottom: 24px;
+    }
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-panel,
+      .faq-icon,
+      .dot-grid-bg::before {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
-<body class="dot-grid-bg text-light-on-surface font-body antialiased">
-  <script>document.addEventListener("pointermove", function(e) { if (e.pointerType === "touch") return; document.body.style.setProperty("--dot-x", e.pageX + "px"); document.body.style.setProperty("--dot-y", e.pageY + "px"); }); document.addEventListener("pointerout", function(e) { if (!e.relatedTarget) { document.body.style.removeProperty("--dot-x"); document.body.style.removeProperty("--dot-y"); } });</script>
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-aegean-ground text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col w-full max-w-full overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Clinical Utility Strip -->
     <div class="w-full bg-aegean-deep text-light-on-primary border-b border-light-on-primary/15">
-      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-1.5 flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-1.5 flex flex-wrap items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm min-w-0">
-          <span id="opd-status-dot" class="w-2.5 h-2.5 rounded-full opd-dot-open shrink-0 transition-colors duration-state-change" aria-hidden="true"></span>
+          <span id="opd-status-dot" class="w-2.5 h-2.5 rounded-full shrink-0 transition-colors duration-state-change opd-dot-closed" aria-hidden="true"></span>
           <span id="opd-status-text" class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">
-            <span id="opd-status-label">OPD Open</span> · <span id="opd-status-branch">Ganga Nagar · Shastri Nagar · Modipuram</span>
+            <span id="opd-status-label">OPD Closed</span> · <span id="opd-status-branch">Ganga Nagar · Shastri Nagar · Modipuram (Mon–Sat)</span>
           </span>
         </div>
         <a href="tel:+919837011223" class="hidden sm:inline-flex items-center gap-1.5 font-mono text-mono-md text-light-inverse-primary hover:text-light-on-primary hover:underline tabular-nums min-h-[32px]" data-design-text-token="mono-md">
@@ -143,10 +185,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <!-- Floating Architectural Pill Navbar -->
-    <header class="w-full sticky top-0 z-30 pt-gutter-md px-gutter-md lg:px-page-margin">
-      <div class="max-w-[1200px] mx-auto rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm px-3 sm:px-gutter-md py-2 flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-        <a href="#top" class="inline-flex items-center gap-gutter-sm min-w-0 pl-0.5 sm:pl-1 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-full">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6FrCBomigkd-zaWjW_I0yphhjcEim_7s_zrzmqWOnLAMcBCTd0mBRgtwZoOohxN_jUW5H3WxLhF_w8m-Vf5OIXEFmE-SZcvKHWD2Aj_yg0Y1bECGLAQg_ast8yW_19PpPmk_WQwcffqYonJ5pN_p3t6ZBRQRjS2Aviy6KKR5VEYq7tVQ91TdCKRFsFw95Q9jQ65b1feWkif3F6lBF9GDlIRrAE7iXK6NZgmeJrAEz0FyzKWiWYQI1" alt="Lifeline Medicare Centre emblem" class="w-9 h-9 rounded-full object-contain bg-light-surface-container-lowest border border-light-outline-variant p-0.5 shrink-0">
+    <header class="w-full sticky top-0 z-30 pt-3 sm:pt-gutter-md px-3 sm:px-gutter-md lg:px-page-margin">
+      <div class="max-w-[1200px] mx-auto rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm px-3 sm:px-gutter-md py-2 flex items-center justify-between gap-2 sm:gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-2 sm:gap-gutter-sm min-w-0 pl-0.5 sm:pl-1 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCD7ns0uAILd0h5BCcuDSS6tbdbbpt4Cxy7crG83VjDbZ8igtMm4QMvMKc-gVB57vwPZY3nOuzHZBaGaB_mv8NUzODPXGD9dz3r9YiaMp4ycby05EfjuO_5yiCvHv9LR4TrdjoaCj7cGx2RqbfvCN5q9NPwP3CXpgxLW_bVBlUNX_W3zc8zW1COwaKh18nUa-4f7WWnWnef0mBE65iL84cWF6fdR15mjCsS6p9UgrHnWXrJ4wLES0I" alt="Lifeline Medicare Centre emblem" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-contain bg-light-surface-container-lowest border border-light-outline-variant p-0.5 shrink-0">
           <div class="flex flex-col min-w-0">
             <span class="font-title text-title-md text-light-on-surface tracking-tight leading-tight truncate" data-design-text-token="title-md">Dr. S.K. Sharma</span>
             <span class="font-label text-label-sm text-light-primary truncate" data-design-text-token="label-sm">Lifeline Medicare Centre</span>
@@ -161,14 +203,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg">About Doctor</span>
           </a>
           <a href="#centres" class="px-4 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Centres</span>
+            <span data-design-text-token="label-lg">3 Centres</span>
           </a>
           <a href="#stories" class="px-4 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-lowest hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label-lg">Patient Guide</span>
           </a>
         </nav>
 
-        <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-gutter-sm shrink-0">
           <a href="tel:+919837011223" aria-label="Call Lifeline Medicare Centre" class="hidden lg:inline-flex items-center justify-center w-11 h-11 rounded-full bg-aegean-mist border border-light-outline-variant text-light-primary transition-colors duration-state-change ease-state-change hover:bg-aegean-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
           </a>
@@ -176,26 +218,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
           </a>
           <!-- COMPONENT: button-primary -->
-          <a href="#centres" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-gutter-md sm:px-gutter-lg min-h-[44px] py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <a href="#centres" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3.5 sm:px-gutter-lg min-h-[44px] py-2 sm:py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary whitespace-nowrap">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
             <span data-design-text-token="label-lg">Book Visit</span>
           </a>
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-aegean-mist border border-light-outline-variant text-light-primary transition-colors duration-state-change ease-state-change hover:bg-aegean-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
         </div>
       </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="md:hidden hidden mt-2 max-w-[1200px] mx-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#specialties" class="mobile-nav-link px-gutter-md py-3 min-h-[44px] rounded-lg bg-aegean-ground text-light-primary font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:bg-aegean-mist">
+          <span data-design-text-token="label-lg">Specialties</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#philosophy" class="mobile-nav-link px-gutter-md py-3 min-h-[44px] rounded-lg text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:bg-aegean-ground hover:text-light-primary">
+          <span data-design-text-token="label-lg">About Doctor</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#centres" class="mobile-nav-link px-gutter-md py-3 min-h-[44px] rounded-lg text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:bg-aegean-ground hover:text-light-primary">
+          <span data-design-text-token="label-lg">3 Centres</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#stories" class="mobile-nav-link px-gutter-md py-3 min-h-[44px] rounded-lg text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:bg-aegean-ground hover:text-light-primary">
+          <span data-design-text-token="label-lg">Patient Guide</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#faq" class="mobile-nav-link px-gutter-md py-3 min-h-[44px] rounded-lg text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change hover:bg-aegean-ground hover:text-light-primary">
+          <span data-design-text-token="label-lg">Patient FAQ</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </a>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm mt-gutter-xs border-t border-light-outline-variant">
+          <a href="tel:+919837011223" class="inline-flex items-center justify-center gap-1.5 px-gutter-md min-h-[44px] rounded-full bg-aegean-mist border border-light-outline-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span>Call Clinic</span>
+          </a>
+          <a href="https://wa.me/919837011223" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-gutter-md min-h-[44px] rounded-full bg-aegean-mist border border-light-outline-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </nav>
     </header>
 
-    <main id="top" class="flex-1">
+    <main id="top" class="flex-1 w-full max-w-full">
 
       <!-- Asymmetric Architectural Hero on Soft Dot-Grid Canvas -->
-      <section class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-12 lg:py-16">
-        <div class="hero-content grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <section class="dot-grid-bg">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-8 sm:py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
 
           <!-- Left 6 Columns: Editorial Surgical Positioning -->
-          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md sm:gap-gutter-lg min-w-0">
             <!-- COMPONENT: chip-with-icon -->
-            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" role="status" class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-aegean-soft text-light-primary font-label text-label-sm border border-light-outline-variant">
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" role="status" class="inline-flex items-center gap-1.5 sm:gap-gutter-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-aegean-soft text-light-primary font-label text-label-sm border border-light-outline-variant max-w-full">
               <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">verified</span>
-              <span data-design-text-token="label-sm">GANGA NAGAR, MEERUT · MULTI-CENTRE PRACTICE</span>
+              <span data-design-text-token="label-sm" class="truncate sm:whitespace-normal">GANGA NAGAR, MEERUT · MULTI-CENTRE PRACTICE</span>
             </span>
 
             <!-- COMPONENT: typography-display -->
@@ -204,39 +284,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </h1>
 
             <!-- COMPONENT: typography-body -->
-            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
               At Lifeline Medicare Centre, Dr. Sumit Kumar Sharma (MBBS, MS) provides experienced General Surgery and confidential, conservative-first care for piles, fissure, and fistula.
             </p>
 
             <!-- Action Row: Book Visit Primary, Call & WhatsApp Secondary -->
-            <div class="flex flex-wrap items-center gap-gutter-md w-full sm:w-auto">
-              <a href="#centres" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md w-full sm:w-auto">
+              <a href="#centres" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
                 <span data-design-text-token="label-lg">Book Visit</span>
               </a>
 
-              <a href="tel:+919837011223" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-aegean-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <a href="tel:+919837011223" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-aegean-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                 <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">call</span>
                 <span data-design-text-token="label-lg">Call Ganga Nagar</span>
               </a>
 
-              <a href="https://wa.me/919837011223" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-aegean-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <a href="https://wa.me/919837011223" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-aegean-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                 <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">chat</span>
                 <span data-design-text-token="label-lg">WhatsApp Clinic</span>
               </a>
             </div>
 
             <!-- Compact 3-Metric Strip -->
-            <div class="w-full pt-gutter-lg border-t border-light-outline-variant grid grid-cols-3 gap-gutter-md">
-              <div class="flex flex-col gap-0.5">
+            <div class="w-full pt-gutter-md sm:pt-gutter-lg border-t border-light-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-0.5 min-w-0">
                 <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">15+ yrs</span>
                 <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Surgical practice</span>
               </div>
-              <div class="flex flex-col gap-0.5">
-                <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Centres</span>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">3 Centres</span>
                 <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Across Meerut</span>
               </div>
-              <div class="flex flex-col gap-0.5">
+              <div class="flex flex-col gap-0.5 min-w-0">
                 <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Same-Day</span>
                 <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">OPD slots</span>
               </div>
@@ -244,22 +324,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Right 6 Columns: Bento Architectural Collage -->
-          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-stretch">
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-stretch min-w-0">
             <!-- Doctor Portrait Card -->
-            <div class="sm:col-span-7 relative rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest min-h-[400px] shadow-sm">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0fUEyCPPywZBKX6YRYzcllMoq1K8XPUHpcSkwYdG8aokvaBKQyUxwBEql4Aq75wKyVdlagrVDWDQbe7LgxkbJaOZCmOjTrbAFtJUKvDxSIW836jlLzsIhEjmy7pFjq3I3elf0w2wqMQTWIt6ZI6ID3cjFucn5tB2GU7pmgpSooN2OIRyWa0Rm_N4XHZScbrivUnT7a0EnC80Z8s3zdiHfrCHnL_DOY3tu5b9HIMwjVTWRk-xEItqfAQo" alt="Dr. Sumit Kumar Sharma, General Surgeon at Lifeline Medicare Centre" class="w-full h-full object-cover object-top">
-              <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md rounded-lg bg-aegean-deep text-light-on-primary p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="sm:col-span-7 relative rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest min-h-[320px] sm:min-h-[400px] shadow-sm w-full max-w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdAIPtOHpZGJdPIXzUX3_gnSzgIs9efo2phiDgo7yVGgqq4S69eodoTzrHJl5zJM48iOttIlEAYx9_4yGOltHjgR2GxL2x-__k1BOEWuYoBjs9wPIvienRRnIPLCW1pXf1iCSW3Om3-rMuuFGiSa22-9J2Yb8m8l0zrRhbVF-6IHnGX6rEiOBqgqAnMUiqMhL6FTeBqJW-4BHiwn4Gaf6oSeKkBgUHZ2x_BFOCJHrGPhrK2QLSPc8_KWQ" alt="Dr. Sumit Kumar Sharma, General Surgeon at Lifeline Medicare Centre" class="w-full max-w-full h-full object-cover object-top">
+              <div class="absolute bottom-3 left-3 right-3 sm:bottom-gutter-md sm:left-gutter-md sm:right-gutter-md rounded-lg bg-aegean-deep text-light-on-primary p-3 sm:p-gutter-md flex items-center justify-between gap-gutter-sm">
                 <div class="flex flex-col gap-0.5">
                   <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Dr. Sumit Kumar Sharma</span>
                   <span class="font-label text-label-sm text-light-inverse-primary" data-design-text-token="label-sm">MBBS, MS · General Surgery</span>
                 </div>
-                <span id="hero-opd-badge" class="shrink-0 px-3 py-1 rounded-full bg-light-on-primary/15 text-light-inverse-primary border border-light-inverse-primary/30 font-label text-label-sm" data-design-text-token="label-sm">OPD Open</span>
+                <span id="hero-opd-badge" class="shrink-0 px-3 py-1 rounded-full bg-light-on-primary/15 text-light-inverse-primary border border-light-inverse-primary/30 font-label text-label-sm" data-design-text-token="label-sm">OPD Closed</span>
               </div>
             </div>
 
             <!-- Stacked Right Info & Clinic Photo -->
-            <div class="sm:col-span-5 flex flex-col gap-gutter-md">
-              <div class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="sm:col-span-5 flex flex-col gap-gutter-md min-w-0">
+              <div class="rounded-xl bg-light-primary text-light-on-primary p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md">
                 <div class="flex items-center justify-between">
                   <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-primary" data-design-text-token="label-sm">TODAY&#39;S OPD</span>
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
@@ -271,12 +351,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
 
-              <a href="#centres" class="flex-1 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest flex flex-col group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <a href="#centres" class="flex-1 rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest flex flex-col group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary w-full max-w-full">
                 <div class="flex-1 min-h-[160px] overflow-hidden">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrByCBk_Pe-3zuQHx9em5FG_rLee0Iwx02wcKyrQYEYSbwjnZH2cT7lRVhuK0N2e-ZBTnqMmJ-Y35kwQ31vi22XzJ9hc-nWDxJ1t17oANFw-i5K3gsIsyQkt5NlQqsADCzqfCkoSy1Z_poKkjZDrk0GHkYzXeN1PdTxNYbrIYCPuH5_HHrFW-J2jU6Owz-RLGNorzOGBBKrcjtJxc2jqnbwyJHO6kHVg5FfcMHxzNcBYce2uouKM6PTG" alt="Lifeline Medicare Centre reception lounge in Ganga Nagar, Meerut" class="w-full h-full object-cover object-center">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtFfzaoa7xtzRH1WMt_lk3oT1aAUk3r5F-RXsFNnDpmRwQjrcgskuxcxh5u6HX7tmTCtZ87BvEBXMbn-4gSAcnMCWd9P34I6DAFUcQ56NumrF2qvZOT-Za7muXob818VLll2Z_ZQbcP4-cbXyElc3rCJ0n7zW83Ro94UmSosHqNcojEFUzAMVhYZsmUXgrci9-l52ztaix__2r5SwLGWci8vP2MbuoMhhKmXk3rfhUv_bNulmUE6sw" alt="Lifeline Medicare Centre reception lounge in Ganga Nagar, Meerut" class="w-full max-w-full h-full object-cover object-center">
                 </div>
                 <div class="p-gutter-md flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest min-h-[68px]">
-                  <div class="flex flex-col">
+                  <div class="flex flex-col min-w-0">
                     <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3 Meerut Centres</span>
                     <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">View timings &amp; map</span>
                   </div>
@@ -289,25 +369,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
         </div>
+        </div>
       </section>
 
       <!-- Section 2: Interactive Specialty Explorer (Distinct Split Showcase) -->
       <section id="specialties" class="scroll-mt-28 border-t border-light-outline-variant bg-light-surface-container-lowest">
-        <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-10 sm:py-section flex flex-col gap-gutter-lg sm:gap-gutter-xl">
 
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-md sm:gap-gutter-xl items-end">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
               <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">CLINICAL SPECIALTIES</span>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
                 Targeted surgical &amp; anorectal care, explained clearly.
               </h2>
             </div>
-            <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+            <p class="lg:col-span-8 font-body text-body-md text-light-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-md">
               Select a specialty below to see how Dr. S.K. Sharma evaluates and treats each condition—always prioritizing conservative care first.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-stretch">
             <!-- Left 4 Cols: Vertical Specialty Selector -->
             <div role="tablist" aria-label="Surgical Specialties" class="lg:col-span-4 flex flex-col gap-gutter-sm">
               <button type="button" role="tab" aria-selected="true" data-spec="piles" class="spec-tab text-left p-gutter-md min-h-[52px] rounded-lg bg-light-primary text-light-on-primary border border-light-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
@@ -344,7 +425,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Right 8 Cols: Active Specialty Detail Panel -->
-            <div class="lg:col-span-8 rounded-xl bg-aegean-ground border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="lg:col-span-8 rounded-xl bg-aegean-ground border border-light-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
               <div class="flex flex-col gap-gutter-md">
                 <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
                   <span id="spec-badge" class="inline-flex items-center px-3.5 py-1 rounded-full bg-aegean-soft text-light-primary font-label text-label-sm" data-design-text-token="label-sm">CONSERVATIVE &amp; MINIMALLY INVASIVE</span>
@@ -355,7 +436,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   Piles &amp; Hemorrhoids Care
                 </h3>
 
-                <p id="spec-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                <p id="spec-desc" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
                   Early-stage bleeding or discomfort rarely requires surgery. Dr. S.K. Sharma performs a gentle, private evaluation to grade your condition and start targeted medical and dietary therapy first.
                 </p>
 
@@ -375,9 +456,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
 
-              <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-gutter-md">
                 <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Available at Ganga Nagar, Shastri Nagar &amp; Modipuram</span>
-                <a href="#centres" class="inline-flex items-center gap-gutter-sm px-gutter-lg min-h-[44px] py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+                <a href="#centres" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[44px] py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
                   <span data-design-text-token="label-lg">Book Consultation</span>
                 </a>
@@ -390,30 +471,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Section 3: Deep Midnight Aegean Doctor Philosophy Band -->
       <section id="philosophy" class="scroll-mt-28 bg-aegean-deep text-light-on-primary">
-        <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-10 sm:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
 
-          <div class="lg:col-span-5 rounded-xl overflow-hidden border border-light-on-primary/20 min-h-[320px]">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUu8XDOAT0TYN1HtgpGwGxNLFcrQsS5k-ypPZuyA7LWmEARcrr6qKBAQzT-SF2lWgXSh3qKlJX0xV62BOek8keP7OSXIjPs90sRjQeVGH1WRrNAb5vfcViXmiG9z9MYLG8foOJJRFxTyAtJBlylcJE_dSexBE_KCYXTb6ZKbuLoEf6bsFfa7r-oBwcTxLvNsjXpPWkZ5ufeLOu8ptAQGoT6j_CdgvOF5sEEEeT3Fq9Hi2OzElu9rpDHkbx" alt="Dr. S.K. Sharma speaking with a patient during consultation" class="w-full h-full object-cover object-center">
+          <div class="lg:col-span-5 rounded-xl overflow-hidden border border-light-on-primary/20 min-h-[240px] sm:min-h-[320px] w-full max-w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTcwop-ENFPOTASB2mCY4YP5PX-qKfvyhvZqeNGWO2Ve11gNpgXH5oA1Jg-Dr-3p0INKx1ElmwTINOiPxuGYsDC8uUIdOqk8yy-AaMdx0DIiMgF5J5UEFYGbAqMlpDIE7SVl_Clg7IzrlrCut_Yut6YRBKhiHaoJZfoCVrDVEK4DroJyoI9ewJrxVtAyg34AQjVOKy07xpTqSvMH7t_565RaZINrwRs_D5yI1BvLkSI85q4Bi3fXzb0HC2" alt="Dr. S.K. Sharma speaking with a patient during consultation" class="w-full max-w-full h-full object-cover object-center">
           </div>
 
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md sm:gap-gutter-lg">
             <span class="font-label text-label-sm text-light-inverse-primary uppercase tracking-wider" data-design-text-token="label-sm">MEET YOUR SURGEON</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">
               Dr. Sumit Kumar Sharma (MBBS, MS)
             </h2>
-            <p class="font-body text-body-lg text-light-on-primary/90 text-pretty" data-design-text-token="body-lg">
+            <p class="font-body text-body-md sm:text-body-lg text-light-on-primary/90 text-pretty" data-design-text-token="body-lg">
               Known across Meerut for his calm, straightforward manner, Dr. S.K. Sharma built Lifeline Medicare Centre so patients could receive dependable surgical and anorectal care close to home—without rushed visits or unnecessary procedures.
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              <div class="rounded-lg bg-light-on-primary/10 border border-light-on-primary/20 p-gutter-lg flex items-start gap-gutter-sm">
+              <div class="rounded-lg bg-light-on-primary/10 border border-light-on-primary/20 p-gutter-md sm:p-gutter-lg flex items-start gap-gutter-sm">
                 <span class="material-symbols-outlined text-title-lg text-light-inverse-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Clear Diagnosis First</span>
                   <span class="font-body text-body-md text-light-on-primary/90" data-design-text-token="body-md">Plain-language explanation of your reports and non-surgical options.</span>
                 </div>
               </div>
-              <div class="rounded-lg bg-light-on-primary/10 border border-light-on-primary/20 p-gutter-lg flex items-start gap-gutter-sm">
+              <div class="rounded-lg bg-light-on-primary/10 border border-light-on-primary/20 p-gutter-md sm:p-gutter-lg flex items-start gap-gutter-sm">
                 <span class="material-symbols-outlined text-title-lg text-light-inverse-primary mt-0.5 shrink-0" aria-hidden="true">lock</span>
                 <div class="flex flex-col gap-gutter-xs">
                   <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Dignity &amp; Privacy</span>
@@ -427,10 +508,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Section 4: All 3 Clinic Centres Side-by-Side on Soft Dot-Grid Canvas -->
-      <section id="centres" class="scroll-mt-28 border-t border-light-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+      <section id="centres" class="scroll-mt-28 border-t border-light-outline-variant dot-grid-bg">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-10 sm:py-section flex flex-col gap-gutter-lg sm:gap-gutter-xl">
 
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md md:gap-gutter-lg">
             <div class="flex flex-col gap-gutter-sm max-w-2xl">
               <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">LIFELINE MEDICARE CENTRE NETWORK</span>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
@@ -443,14 +524,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- 3-Column Equal-Height Clinic Grid with Generous Breathing Room -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg md:gap-gutter-xl items-stretch">
             <!-- Centre 1: Ganga Nagar -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-primary overflow-hidden flex flex-col justify-between shadow-sm">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-primary overflow-hidden flex flex-col justify-between shadow-sm w-full max-w-full">
               <div>
-                <div class="h-48 w-full overflow-hidden bg-aegean-mist border-b border-light-outline-variant">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrByCBk_Pe-3zuQHx9em5FG_rLee0Iwx02wcKyrQYEYSbwjnZH2cT7lRVhuK0N2e-ZBTnqMmJ-Y35kwQ31vi22XzJ9hc-nWDxJ1t17oANFw-i5K3gsIsyQkt5NlQqsADCzqfCkoSy1Z_poKkjZDrk0GHkYzXeN1PdTxNYbrIYCPuH5_HHrFW-J2jU6Owz-RLGNorzOGBBKrcjtJxc2jqnbwyJHO6kHVg5FfcMHxzNcBYce2uouKM6PTG" alt="Lifeline Medicare Centre Ganga Nagar flagship clinic reception" class="w-full h-full object-cover object-center">
+                <div class="h-44 sm:h-48 w-full overflow-hidden bg-aegean-mist border-b border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtFfzaoa7xtzRH1WMt_lk3oT1aAUk3r5F-RXsFNnDpmRwQjrcgskuxcxh5u6HX7tmTCtZ87BvEBXMbn-4gSAcnMCWd9P34I6DAFUcQ56NumrF2qvZOT-Za7muXob818VLll2Z_ZQbcP4-cbXyElc3rCJ0n7zW83Ro94UmSosHqNcojEFUzAMVhYZsmUXgrci9-l52ztaix__2r5SwLGWci8vP2MbuoMhhKmXk3rfhUv_bNulmUE6sw" alt="Lifeline Medicare Centre Ganga Nagar flagship clinic reception" class="w-full max-w-full h-full object-cover object-center">
                 </div>
-                <div class="p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
+                <div class="p-gutter-md sm:p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
                   <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span class="px-3 py-1 rounded-full bg-aegean-soft text-light-primary font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">FLAGSHIP CENTRE</span>
                     <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">+91 98370 11223</span>
@@ -464,7 +545,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
               </div>
-              <div class="px-gutter-lg md:px-7 pb-gutter-lg md:pb-7 flex items-center gap-gutter-sm">
+              <div class="px-gutter-md sm:px-gutter-lg md:px-7 pb-gutter-md sm:pb-gutter-lg md:pb-7 flex items-center gap-gutter-sm">
                 <a href="tel:+919837011223" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md min-h-[44px] py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
                   <span data-design-text-token="label-lg">Call</span>
@@ -477,12 +558,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Centre 2: Shastri Nagar -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between shadow-sm">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between shadow-sm w-full max-w-full">
               <div>
-                <div class="h-48 w-full overflow-hidden bg-aegean-mist border-b border-light-outline-variant">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtc-SS-I9YTfVY17W7FFY3huYSeU_bkO5K_V4lrxJo7EgHtPOE-4jJeW3yn909V9-C2kxjzLmJl6WAutHBKU3Y8Uf1XYdo3b72_IV79vsv3LNDTGFo_QBvRobscUa_WMsf3NmarkhLybQ1qT8lFnlTki8MqXUSo1iYwEUcYv3714zg6zGWRKApJTG2cp77XngnJRH9-M7LJwER0Rpm4W6-6QOTb2MI5G64rnUMXlp_NmJYcHNQLDgvKhCBsA" alt="Lifeline Medicare Centre Shastri Nagar clinic entrance" class="w-full h-full object-cover object-center">
+                <div class="h-44 sm:h-48 w-full overflow-hidden bg-aegean-mist border-b border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtRI8tEQILe8qOAzzonwiqVF0wpdDheCCUFukm8HQjw5R4tMEgKqY0KA24NCsp3ef3m5azGYGgHEwt4VI-ZDyxKbTfUjMkaeI2VcUGrdElUzfh5lbSwINNc9EBOBdfj-OverK0lcnxG67gLIYqvCK5qYCDlTbrKgbAi2y6VksDOrNJ1JjfcEphQMMd14EejbLPslKMIT9Y8Po18CoL7shh4faetBWBOjzC638ElgJajM9IAlhyFpq1S1q6gQ" alt="Lifeline Medicare Centre Shastri Nagar clinic entrance" class="w-full max-w-full h-full object-cover object-center">
                 </div>
-                <div class="p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
+                <div class="p-gutter-md sm:p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
                   <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span class="px-3 py-1 rounded-full bg-aegean-soft text-light-primary font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">EVENING OPD</span>
                     <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">+91 98370 22445</span>
@@ -496,7 +577,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
               </div>
-              <div class="px-gutter-lg md:px-7 pb-gutter-lg md:pb-7 flex items-center gap-gutter-sm">
+              <div class="px-gutter-md sm:px-gutter-lg md:px-7 pb-gutter-md sm:pb-gutter-lg md:pb-7 flex items-center gap-gutter-sm">
                 <a href="tel:+919837022445" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md min-h-[44px] py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
                   <span data-design-text-token="label-lg">Call</span>
@@ -509,12 +590,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Centre 3: Modipuram -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between shadow-sm">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between shadow-sm w-full max-w-full">
               <div>
-                <div class="h-48 w-full overflow-hidden bg-aegean-mist border-b border-light-outline-variant">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBIb1w5aHcDrVoq3WwEoz1Syw1F4AwVePI653bL3eG8G2HDwAym4olxN5XZqLkP9T38KqdfF7uzViQUB9T-fBAD-_foYdBVswD0Wfu1Uy4wzRx-AMiR9-2aPR7eHnvQpayEPMgHFPnJrvTsCppRqyTsv1rxs7NsdiC3CcLaqxij5-HYdtjj5KHwJ4p8ucqoLAHs3vIMfEb-i1W9jEm3iwtyre5WAchHvyGYyVO6vzwTeLkaPaT_sEG" alt="Lifeline Medicare Centre Modipuram consultation suite" class="w-full h-full object-cover object-center">
+                <div class="h-44 sm:h-48 w-full overflow-hidden bg-aegean-mist border-b border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDFDx-MV8lKjc7siMPHh1yfJ6_ILLmbT0AgCvbx_YFvPsGLptdQm0-m2wIdc8TXEqI9gwwDZAxxOjPwm1K0siYIMHLBQbAH63gpR-PJcPJt4WtsG0CZv9QNDW_2dePfUuC91akzx0HPR1FeHWIDazkRqI86ztJ4A2GvN5RFpJl4pP_nvkMxINs8bJo4HKnZm5BvFOzwaCqfoPS4S5rMxogeId2kTceDFBdMCFscvDRXVRUMirq3sq8" alt="Lifeline Medicare Centre Modipuram consultation suite" class="w-full max-w-full h-full object-cover object-center">
                 </div>
-                <div class="p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
+                <div class="p-gutter-md sm:p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
                   <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span class="px-3 py-1 rounded-full bg-aegean-soft text-light-primary font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">AFTERNOON OPD</span>
                     <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">+91 98370 33667</span>
@@ -528,7 +609,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
               </div>
-              <div class="px-gutter-lg md:px-7 pb-gutter-lg md:pb-7 flex items-center gap-gutter-sm">
+              <div class="px-gutter-md sm:px-gutter-lg md:px-7 pb-gutter-md sm:pb-gutter-lg md:pb-7 flex items-center gap-gutter-sm">
                 <a href="tel:+919837033667" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md min-h-[44px] py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
                   <span data-design-text-token="label-lg">Call</span>
@@ -546,10 +627,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Section 5: Patient Stories & First Visit Guide -->
       <section id="stories" class="scroll-mt-28 border-t border-light-outline-variant bg-light-surface-container-lowest">
-        <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-10 sm:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
 
           <!-- Left 7 Cols: Patient Stories -->
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md sm:gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">PATIENT OUTCOMES</span>
               <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
@@ -557,8 +638,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </h2>
             </div>
 
-            <div class="flex flex-col gap-gutter-lg">
-              <article class="rounded-xl bg-aegean-ground border border-light-outline-variant p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md sm:gap-gutter-lg">
+              <article class="rounded-xl bg-aegean-ground border border-light-outline-variant p-gutter-md sm:p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
                 <p class="font-headline text-headline-md text-light-on-surface text-pretty" data-design-text-token="headline-md">
                   “Dr. S.K. Sharma explained every option clearly, respected my privacy, and guided a smooth fistula recovery without recurrence.”
                 </p>
@@ -568,7 +649,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </article>
 
-              <article class="rounded-xl bg-aegean-ground border border-light-outline-variant p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
+              <article class="rounded-xl bg-aegean-ground border border-light-outline-variant p-gutter-md sm:p-gutter-lg md:p-7 flex flex-col gap-gutter-md">
                 <p class="font-headline text-headline-md text-light-on-surface text-pretty" data-design-text-token="headline-md">
                   “He did not rush to recommend surgery. With targeted medication and dietary guidance, my piles symptoms settled within three weeks.”
                 </p>
@@ -581,7 +662,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Right 5 Cols: First Visit Guide -->
-          <div class="lg:col-span-5 rounded-xl bg-aegean-mist border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="lg:col-span-5 rounded-xl bg-aegean-mist border border-light-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">PATIENT GUIDE</span>
               <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
@@ -620,8 +701,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Section 6: Frequently Asked Questions -->
-      <section id="faq" class="scroll-mt-28 border-t border-light-outline-variant ">
-        <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <section id="faq" class="scroll-mt-28 border-t border-light-outline-variant bg-aegean-ground dot-grid-bg">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-10 sm:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
 
           <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:sticky lg:top-28">
             <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">PATIENT FAQ</span>
@@ -632,7 +713,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Common questions from patients visiting Dr. S.K. Sharma for piles, fissure, fistula, and general surgery consultations across Meerut.
             </p>
             <div class="pt-gutter-sm">
-              <a href="tel:+919837011223" class="inline-flex items-center gap-gutter-sm px-gutter-lg min-h-[44px] py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg transition-colors duration-state-change hover:bg-aegean-mist">
+              <a href="tel:+919837011223" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[44px] py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg transition-colors duration-state-change hover:bg-aegean-mist">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
                 <span data-design-text-token="label-lg">Ask OPD Desk: +91 98370 11223</span>
               </a>
@@ -641,62 +722,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
             <div class="faq-item rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-              <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="true">
+              <button type="button" class="faq-toggle w-full px-gutter-md sm:px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="true">
                 <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Do all piles or fissure cases require surgery?</span>
                 <span class="faq-icon material-symbols-outlined text-title-lg text-light-primary shrink-0 transition-transform duration-state-change rotate-180" aria-hidden="true">expand_more</span>
               </button>
-              <div class="faq-panel px-gutter-lg pb-gutter-lg">
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  No. Early-grade piles and acute anal fissures frequently respond well to targeted medication, sitz-bath care, and dietary fiber adjustments. Surgery is recommended only when conservative care is insufficient or the condition is advanced.
-                </p>
+              <div class="faq-panel is-open px-gutter-md sm:px-gutter-lg">
+                <div class="faq-panel-inner">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    No. Early-grade piles and acute anal fissures frequently respond well to targeted medication, sitz-bath care, and dietary fiber adjustments. Surgery is recommended only when conservative care is insufficient or the condition is advanced.
+                  </p>
+                </div>
               </div>
             </div>
 
             <div class="faq-item rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-              <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
+              <button type="button" class="faq-toggle w-full px-gutter-md sm:px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
                 <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">How is anal fistula treated to prevent recurrence?</span>
                 <span class="faq-icon material-symbols-outlined text-title-lg text-light-primary shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
               </button>
-              <div class="faq-panel hidden px-gutter-lg pb-gutter-lg">
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Dr. S.K. Sharma begins with careful tract mapping and anatomical evaluation to identify internal openings accurately. Sphincter-preserving procedures and structured post-operative dressing follow-ups are used to support complete healing and protect continence.
-                </p>
+              <div class="faq-panel px-gutter-md sm:px-gutter-lg">
+                <div class="faq-panel-inner">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Dr. S.K. Sharma begins with careful tract mapping and anatomical evaluation to identify internal openings accurately. Sphincter-preserving procedures and structured post-operative dressing follow-ups are used to support complete healing and protect continence.
+                  </p>
+                </div>
               </div>
             </div>
 
             <div class="faq-item rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-              <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
+              <button type="button" class="faq-toggle w-full px-gutter-md sm:px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
                 <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Which Lifeline Medicare Centre branch should I visit first?</span>
                 <span class="faq-icon material-symbols-outlined text-title-lg text-light-primary shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
               </button>
-              <div class="faq-panel hidden px-gutter-lg pb-gutter-lg">
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  You can book your initial OPD consultation at whichever Meerut centre is closest to you—Ganga Nagar (morning &amp; evening), Shastri Nagar (evening OPD), or Modipuram (afternoon OPD). Planned day-care procedures are coordinated at our Ganga Nagar surgical unit.
-                </p>
+              <div class="faq-panel px-gutter-md sm:px-gutter-lg">
+                <div class="faq-panel-inner">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    You can book your initial OPD consultation at whichever Meerut centre is closest to you—Ganga Nagar (morning &amp; evening), Shastri Nagar (evening OPD), or Modipuram (afternoon OPD). Planned day-care procedures are coordinated at our Ganga Nagar surgical unit.
+                  </p>
+                </div>
               </div>
             </div>
 
             <div class="faq-item rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-              <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
+              <button type="button" class="faq-toggle w-full px-gutter-md sm:px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
                 <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Are same-day OPD consultations and second opinions available?</span>
                 <span class="faq-icon material-symbols-outlined text-title-lg text-light-primary shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
               </button>
-              <div class="faq-panel hidden px-gutter-lg pb-gutter-lg">
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Yes. Same-day OPD slots are available Monday to Saturday. If you have been advised surgery elsewhere, you can bring your existing ultrasound, MRI, or blood reports for an unhurried surgical second opinion.
-                </p>
+              <div class="faq-panel px-gutter-md sm:px-gutter-lg">
+                <div class="faq-panel-inner">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Yes. Same-day OPD slots are available Monday to Saturday. If you have been advised surgery elsewhere, you can bring your existing ultrasound, MRI, or blood reports for an unhurried surgical second opinion.
+                  </p>
+                </div>
               </div>
             </div>
 
             <div class="faq-item rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-              <button type="button" class="faq-toggle w-full px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
+              <button type="button" class="faq-toggle w-full px-gutter-md sm:px-gutter-lg py-gutter-md min-h-[56px] flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change hover:bg-aegean-ground" aria-expanded="false">
                 <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">What should I bring to my first surgical consultation?</span>
                 <span class="faq-icon material-symbols-outlined text-title-lg text-light-primary shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
               </button>
-              <div class="faq-panel hidden px-gutter-lg pb-gutter-lg">
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Please carry any recent prescriptions, diagnostic scans (ultrasound, MRI fistulogram, or blood work), and a list of current medications—especially blood thinners, diabetes, or blood pressure medicines.
-                </p>
+              <div class="faq-panel px-gutter-md sm:px-gutter-lg">
+                <div class="faq-panel-inner">
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Please carry any recent prescriptions, diagnostic scans (ultrasound, MRI fistulogram, or blood work), and a list of current medications—especially blood thinners, diabetes, or blood pressure medicines.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -708,11 +799,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Footer -->
     <footer class="border-t border-light-outline-variant bg-aegean-deep text-light-on-primary">
-      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-section flex flex-col gap-gutter-xl">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg border-b border-light-on-primary/20 pb-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-gutter-lg lg:px-page-margin py-10 sm:py-section flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg border-b border-light-on-primary/20 pb-gutter-lg sm:pb-gutter-xl">
           <div class="flex flex-col gap-gutter-sm max-w-md">
             <a href="#top" class="inline-flex items-center gap-gutter-sm w-fit min-h-[44px] rounded-sm">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6FrCBomigkd-zaWjW_I0yphhjcEim_7s_zrzmqWOnLAMcBCTd0mBRgtwZoOohxN_jUW5H3WxLhF_w8m-Vf5OIXEFmE-SZcvKHWD2Aj_yg0Y1bECGLAQg_ast8yW_19PpPmk_WQwcffqYonJ5pN_p3t6ZBRQRjS2Aviy6KKR5VEYq7tVQ91TdCKRFsFw95Q9jQ65b1feWkif3F6lBF9GDlIRrAE7iXK6NZgmeJrAEz0FyzKWiWYQI1" alt="Lifeline Medicare Centre emblem" class="w-9 h-9 rounded-full object-contain bg-light-surface-container-lowest p-0.5 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCD7ns0uAILd0h5BCcuDSS6tbdbbpt4Cxy7crG83VjDbZ8igtMm4QMvMKc-gVB57vwPZY3nOuzHZBaGaB_mv8NUzODPXGD9dz3r9YiaMp4ycby05EfjuO_5yiCvHv9LR4TrdjoaCj7cGx2RqbfvCN5q9NPwP3CXpgxLW_bVBlUNX_W3zc8zW1COwaKh18nUa-4f7WWnWnef0mBE65iL84cWF6fdR15mjCsS6p9UgrHnWXrJ4wLES0I" alt="Lifeline Medicare Centre emblem" class="w-9 h-9 rounded-full object-contain bg-light-surface-container-lowest p-0.5 shrink-0">
               <span class="font-title text-title-lg text-light-on-primary tracking-tight" data-design-text-token="title-lg">Lifeline Medicare Centre</span>
             </a>
             <p class="font-body text-body-md text-light-on-primary/90 text-pretty" data-design-text-token="body-md">
@@ -720,13 +811,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
 
-          <a href="#centres" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change hover:bg-aegean-mist w-fit">
+          <a href="#centres" class="w-full sm:w-fit inline-flex items-center justify-center gap-gutter-sm px-gutter-lg min-h-[48px] py-3 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change hover:bg-aegean-mist">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
             <span data-design-text-token="label-lg">Book Appointment</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-xl border-b border-light-on-primary/20 pb-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg sm:gap-gutter-xl border-b border-light-on-primary/20 pb-gutter-lg sm:pb-gutter-xl">
           <div class="flex flex-col gap-gutter-sm">
             <span class="font-label text-label-sm text-light-inverse-primary uppercase tracking-wider" data-design-text-token="label-sm">SPECIALTIES</span>
             <ul class="flex flex-col gap-gutter-xs">
@@ -759,7 +850,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
           <span class="font-body text-body-md text-light-on-primary/85" data-design-text-token="body-md">© 2026 Lifeline Medicare Centre · Dr. Sumit Kumar Sharma (MBBS, MS).</span>
-          <div class="flex items-center gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-lg">
             <a href="#philosophy" class="inline-flex items-center min-h-[36px] font-body text-body-md text-light-on-primary/85 hover:text-light-on-primary" data-design-text-token="body-md">About Doctor</a>
             <a href="#stories" class="inline-flex items-center min-h-[36px] font-body text-body-md text-light-on-primary/85 hover:text-light-on-primary" data-design-text-token="body-md">Patient Guide</a>
             <a href="#faq" class="inline-flex items-center min-h-[36px] font-body text-body-md text-light-on-primary/85 hover:text-light-on-primary" data-design-text-token="body-md">FAQ</a>
@@ -772,17 +863,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Centre Details Modal -->
   <div id="centre-modal" class="hidden fixed inset-0 z-50 bg-aegean-deep/60 backdrop-blur-sm flex items-center justify-center p-gutter-md sm:p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modal-centre-title">
-    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl overflow-hidden">
-      <div class="px-gutter-lg py-gutter-md bg-aegean-mist border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
-        <div class="flex flex-col gap-0.5">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-gutter-md sm:px-gutter-lg py-gutter-md bg-aegean-mist border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5 min-w-0">
           <span id="modal-centre-badge" class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">CENTRE DETAILS</span>
           <h3 id="modal-centre-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ganga Nagar Flagship</h3>
         </div>
-        <button type="button" id="modal-close-btn" class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface inline-flex items-center justify-center hover:bg-aegean-soft transition-colors duration-state-change" aria-label="Close centre details">
+        <button type="button" id="modal-close-btn" class="w-11 h-11 shrink-0 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface inline-flex items-center justify-center hover:bg-aegean-soft transition-colors duration-state-change" aria-label="Close centre details">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
         </button>
       </div>
-      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
         <p id="modal-centre-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
         <div class="rounded-lg bg-aegean-ground border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
           <div class="flex items-start gap-gutter-sm">
@@ -798,7 +889,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="modal-centre-services" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></span>
           </div>
         </div>
-        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-xs">
           <a id="modal-centre-call" href="tel:+919837011223" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg min-h-[44px] py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
             <span id="modal-centre-phone" data-design-text-token="label-lg">Call Centre</span>
@@ -899,13 +990,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (otherBtn !== btn) {
               otherBtn.setAttribute('aria-expanded', 'false');
               var otherItem = otherBtn.closest('.faq-item');
-              otherItem.querySelector('.faq-panel').classList.add('hidden');
+              otherItem.querySelector('.faq-panel').classList.remove('is-open');
               otherBtn.querySelector('.faq-icon').classList.remove('rotate-180');
             }
           });
 
           btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-          panel.classList.toggle('hidden', isOpen);
+          panel.classList.toggle('is-open', !isOpen);
           icon.classList.toggle('rotate-180', !isOpen);
         });
       });
@@ -1031,8 +1122,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden) updateOpdStatus();
       });
+
+      // Mouse/Pen Dot-Grid Radial Highlight (disabled for touch)
+      document.querySelectorAll('.dot-grid-bg').forEach(function (section) {
+        section.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+          var rect = section.getBoundingClientRect();
+          section.style.setProperty('--dot-x', (e.clientX - rect.left) + 'px');
+          section.style.setProperty('--dot-y', (e.clientY - rect.top) + 'px');
+          section.classList.add('is-dot-hover');
+        });
+        section.addEventListener('pointerleave', function () {
+          section.classList.remove('is-dot-hover');
+        });
+      });
+      // Mobile Navigation Drawer Toggle
+      var mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      var mobileMenuIcon = document.getElementById('mobile-menu-icon');
+      var siteHeader = document.querySelector('header');
+
+      function setMobileMenuOpen(open) {
+        if (!mobileMenuToggle || !mobileNavDrawer || !mobileMenuIcon) return;
+        mobileNavDrawer.classList.toggle('hidden', !open);
+        mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        mobileMenuIcon.textContent = open ? 'close' : 'menu';
+      }
+
+      if (mobileMenuToggle && mobileNavDrawer) {
+        mobileMenuToggle.addEventListener('click', function () {
+          var isOpen = !mobileNavDrawer.classList.contains('hidden');
+          setMobileMenuOpen(!isOpen);
+        });
+
+        mobileNavDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenuOpen(false);
+          });
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!mobileNavDrawer.classList.contains('hidden') && siteHeader && !siteHeader.contains(e.target)) {
+            setMobileMenuOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !mobileNavDrawer.classList.contains('hidden')) {
+            setMobileMenuOpen(false);
+          }
+        });
+      }
     })();
   </script>
 
 
-</body></html>
+<div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
